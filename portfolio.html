@@ -104,6 +104,35 @@
     .video-placeholder-box h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: .04em; color: var(--text); margin-bottom: 12px; }
     .video-placeholder-box p { font-size: .88rem; line-height: 1.7; max-width: 380px; margin: 0 auto; }
 
+    /* VIDEO CASES */
+    .case { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: clamp(20px,3vw,32px); margin-bottom: 28px; }
+    .case-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+    .case-label { font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .case-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.8rem,3.5vw,2.4rem); letter-spacing: .04em; color: var(--white); line-height: 1; margin-bottom: 10px; }
+    .case-text { font-size: .9rem; color: var(--muted); line-height: 1.7; max-width: 520px; }
+    .case-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .case-link { font-size: .78rem; font-weight: 600; letter-spacing: .06em; color: var(--text); text-decoration: none; border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; transition: color .2s, border-color .2s; }
+    .case-link:hover { color: var(--accent); border-color: var(--accent); }
+
+    .embed-grid { display: grid; gap: 14px; }
+    .embed-grid + .embed-grid { margin-top: 14px; }
+    .embed-grid.wide { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .embed-grid.vertical { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    .embed { position: relative; border-radius: 8px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); }
+    .embed-grid.wide .embed { aspect-ratio: 16 / 9; }
+    .embed-grid.vertical .embed { aspect-ratio: 9 / 16; }
+    .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .embed-load {
+      position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      background: radial-gradient(circle at 50% 40%, var(--accent-glow), transparent 70%); border: 0; cursor: pointer;
+      color: var(--muted); font-family: 'Inter', sans-serif; padding: 20px; text-align: center;
+    }
+    .embed-load .play { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--accent); display: grid; place-items: center; color: var(--accent); transition: background .2s, color .2s; }
+    .embed-load:hover .play { background: var(--accent); color: var(--bg); }
+    .embed-load .pf { font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--text); }
+    .embed-load .note { font-size: .68rem; line-height: 1.5; max-width: 200px; }
+    .embed-load .note a { color: var(--accent); }
+
     /* LIGHTBOX */
     .lightbox {
       display: none; position: fixed; inset: 0;
@@ -213,13 +242,43 @@
     <h2>VIDEOGRAFIE</h2>
     <p>Imagefilme, Eventdokumentation und kreative Videoprojekte.</p>
   </div>
-  <div class="video-placeholder-box reveal">
-    <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-      <polygon points="5,3 19,12 5,21"/>
-    </svg>
-    <h3>Demnächst verfügbar</h3>
-    <p>Videografie-Projekte werden hier in Kürze ergänzt. Schau bald wieder vorbei oder kontaktiere mich direkt für Referenzen.</p>
-  </div>
+
+  <!-- Projekt: Sascha John -->
+  <article class="case reveal">
+    <div class="case-head">
+      <div>
+        <p class="case-label">Videograf · YouTube &amp; Reels</p>
+        <h3 class="case-title">Sascha John</h3>
+        <p class="case-text">Als Videograf für Sascha John drehe und schneide ich seine YouTube-Videos und Reels für Instagram und TikTok.</p>
+      </div>
+      <div class="case-links">
+        <a class="case-link" href="https://www.instagram.com/saschajhn/" target="_blank" rel="noopener">Alle Reels auf Instagram →</a>
+      </div>
+    </div>
+    <!-- data-id = YouTube Video-ID (Teil nach youtu.be/ bzw. ?v=) -->
+    <div class="embed-grid wide">
+      <div class="embed" data-platform="youtube" data-id="ePeQn5Yd6qY"></div>
+      <div class="embed" data-platform="youtube" data-id="KZyyk75hSPU"></div>
+      <div class="embed" data-platform="youtube" data-id="6bFS_iYBDBg"></div>
+      <div class="embed" data-platform="youtube" data-id="Hi6xNtqR84U"></div>
+      <div class="embed" data-platform="youtube" data-id="QykljSlZEz0"></div>
+      <div class="embed" data-platform="youtube" data-id="oUBtOLP1a8Y"></div>
+    </div>
+  </article>
+
+  <!-- Projekt: Mexcal Hildesheim -->
+  <article class="case reveal">
+    <div class="case-head">
+      <div>
+        <p class="case-label">Social Media Betreuung · Instagram</p>
+        <h3 class="case-title">Mexcal Hildesheim</h3>
+        <p class="case-text">Ich führe den Instagram-Account von Mexcal in Hildesheim. Von der Planung über den Dreh bis zum fertigen Post.</p>
+      </div>
+      <div class="case-links">
+        <a class="case-link" href="https://www.instagram.com/mexcal_hildesheim/" target="_blank" rel="noopener">Instagram ansehen →</a>
+      </div>
+    </div>
+  </article>
 </div>
 
 <!-- LIGHTBOX -->
@@ -303,6 +362,28 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
   }, { threshold: 0.08 });
   document.querySelectorAll('#tab-sport .reveal').forEach(el => io.observe(el));
+
+  // VIDEO EMBEDS: erst nach Klick laden, vorher keine Verbindung zu YouTube/Instagram/TikTok
+  const platforms = {
+    youtube:   { name: 'YouTube',   src: id => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1` },
+    instagram: { name: 'Instagram', src: id => `https://www.instagram.com/reel/${id}/embed` },
+    tiktok:    { name: 'TikTok',    src: id => `https://www.tiktok.com/embed/v2/${id}` },
+  };
+  document.querySelectorAll('.embed').forEach(el => {
+    const p = platforms[el.dataset.platform];
+    const id = el.dataset.id;
+    if (!p || !id) { el.remove(); return; }
+    el.innerHTML = `<button class="embed-load" type="button">
+      <span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="7,4 20,12 7,20"/></svg></span>
+      <span class="pf">${p.name}</span>
+      <span class="note">Beim Abspielen werden Daten an ${p.name} übertragen. <a href="datenschutz.html" onclick="event.stopPropagation()">Datenschutz</a></span>
+    </button>`;
+    el.querySelector('button').addEventListener('click', () => {
+      el.innerHTML = `<iframe src="${p.src(id)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" title="${p.name} Video"></iframe>`;
+    });
+  });
+  // leere Video-Raster ausblenden
+  document.querySelectorAll('.embed-grid').forEach(g => { if (!g.children.length) g.remove(); });
 
   document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
