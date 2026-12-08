@@ -119,7 +119,11 @@
     .embed-grid.wide { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
     .embed-grid.vertical { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
     .embed { position: relative; border-radius: 8px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); }
-    .embed-grid.wide .embed { aspect-ratio: 16 / 9; }
+    .embed-grid.wide .embed, .feature-grid .embed { aspect-ratio: 16 / 9; }
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 28px; }
+    .feature-grid .embed { border-color: rgba(0,180,216,.35); }
+    .feature-label { font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .feature-title { font-size: .9rem; font-weight: 500; color: var(--text); margin-top: 10px; }
     .embed-grid.vertical .embed { aspect-ratio: 9 / 16; }
     .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .embed-load {
@@ -252,8 +256,21 @@
         <p class="case-text">Als Videograf für Sascha John drehe und schneide ich seine YouTube-Videos und Reels für Instagram und TikTok.</p>
       </div>
       <div class="case-links">
+        <a class="case-link" href="https://www.youtube.com/@sascha_athletik" target="_blank" rel="noopener">YouTube-Kanal →</a>
         <a class="case-link" href="https://www.instagram.com/saschajhn/" target="_blank" rel="noopener">Alle Reels auf Instagram →</a>
       </div>
+    </div>
+    <!-- Highlight-Video: groß über den anderen -->
+    <p class="feature-label">Highlights</p>
+    <div class="feature-grid">
+      <figure>
+        <div class="embed" data-platform="youtube" data-id="0_tsUyK3Zmc"></div>
+        <figcaption class="feature-title">Ein Tag im Leben eines 3. Liga-Spielers</figcaption>
+      </figure>
+      <figure>
+        <div class="embed" data-platform="youtube" data-id="zWbzVWT9k7I"></div>
+        <figcaption class="feature-title">So trainiert ein Regionalliga-Spieler wirklich</figcaption>
+      </figure>
     </div>
     <!-- data-id = YouTube Video-ID (Teil nach youtu.be/ bzw. ?v=) -->
     <div class="embed-grid wide">
